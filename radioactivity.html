@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radioactivity — Science Exam</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap');
+  :root{--bg:#0a0e1a;--surface:#111827;--border:#1e2d40;--accent:#ef4444;--text:#e2e8f0;--muted:#64748b;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(239,68,68,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(239,68,68,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;}
+  .nav{padding:20px 40px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;}
+  .back{font-family:'Space Mono',monospace;font-size:12px;color:var(--accent);text-decoration:none;}
+  h1{font-size:clamp(24px,4vw,42px);font-weight:800;color:var(--accent);}
+  .container{max-width:1100px;margin:0 auto;padding:40px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;}
+  @media(max-width:700px){.grid2{grid-template-columns:1fr;}}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:22px;}
+  .card h3{font-size:13px;color:var(--accent);margin-bottom:14px;font-family:'Space Mono',monospace;letter-spacing:1px;}
+  p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:8px;}
+  .formula{background:#070c18;border-radius:6px;padding:10px 14px;font-family:'Space Mono',monospace;font-size:13px;color:#fff;margin:6px 0;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  td,th{padding:10px 14px;border-bottom:1px solid var(--border);text-align:left;}
+  th{color:var(--accent);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;}
+  input[type=range]{accent-color:var(--accent);width:100%;}
+  input[type=number]{background:#070c18;color:var(--text);border:1px solid var(--border);padding:8px 12px;border-radius:6px;font-family:'Space Mono',monospace;width:100%;}
+  canvas{display:block;background:#070c18;border-radius:10px;width:100%;}
+  .big-num{font-family:'Space Mono',monospace;font-size:28px;font-weight:700;color:var(--accent);}
+  .label{font-size:11px;color:var(--muted);letter-spacing:1px;margin-top:4px;}
+  .tabs{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap;}
+  .tab{padding:8px 18px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-family:'Syne',sans-serif;font-size:13px;transition:all 0.2s;}
+  .tab.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700;}
+  .type-section{display:none;}
+  .type-section.active{display:block;}
+  .badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:11px;font-family:'Space Mono',monospace;border:1px solid;margin:3px;}
+  .penetration-bar{height:28px;border-radius:4px;margin:4px 0;display:flex;align-items:center;padding:0 12px;font-family:'Space Mono',monospace;font-size:12px;}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="back">← Back</a>
+  <span style="color:var(--border)">|</span>
+  <span style="font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);">RADIOACTIVITY</span>
+</nav>
+<div class="container">
+  <h1>☢️ Radioactivity</h1>
+  <p style="margin:12px 0 24px;max-width:600px;">Unstable nuclei decay by emitting radiation. The type of radiation emitted depends on the nucleus. Radioactivity is random and spontaneous.</p>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('types')">Decay Types</button>
+    <button class="tab" onclick="showTab('halflife')">Half-Life</button>
+    <button class="tab" onclick="showTab('penetration')">Penetration</button>
+    <button class="tab" onclick="showTab('equations')">Equations</button>
+  </div>
+
+  <div class="type-section active" id="tab-types">
+    <div class="grid2">
+      <div class="card">
+        <h3>α ALPHA DECAY</h3>
+        <p>Emits an <strong style="color:#f59e0b">alpha particle</strong> = ₂⁴He nucleus (2 protons + 2 neutrons).</p>
+        <div class="formula">A → (A-4), Z → (Z-2)</div>
+        <p>Example: <span style="color:#fff">²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He</span></p>
+        <p>Stopped by: paper / a few cm of air. Most ionising. Low penetration.</p>
+        <span class="badge" style="color:#f59e0b;border-color:#f59e0b">Charge: +2</span>
+        <span class="badge" style="color:#f59e0b;border-color:#f59e0b">Heaviest</span>
+      </div>
+      <div class="card">
+        <h3>β BETA DECAY</h3>
+        <p>Emits a <strong style="color:#00e5ff">beta particle</strong> = fast-moving electron from nucleus (neutron → proton + electron).</p>
+        <div class="formula">A unchanged, Z → (Z+1)</div>
+        <p>Example: <span style="color:#fff">¹⁴₆C → ¹⁴₇N + ⁰₋₁e</span></p>
+        <p>Stopped by: few mm of aluminium. Moderately ionising.</p>
+        <span class="badge" style="color:#00e5ff;border-color:#00e5ff">Charge: -1</span>
+        <span class="badge" style="color:#00e5ff;border-color:#00e5ff">Electron</span>
+      </div>
+      <div class="card">
+        <h3>γ GAMMA DECAY</h3>
+        <p>Emits a <strong style="color:#10b981">gamma ray</strong> = high-energy electromagnetic radiation. No change in mass or charge.</p>
+        <div class="formula">A unchanged, Z unchanged</div>
+        <p>Often accompanies alpha/beta decay. Most penetrating, least ionising.</p>
+        <p>Stopped by: several cm of lead / metres of concrete.</p>
+        <span class="badge" style="color:#10b981;border-color:#10b981">No charge</span>
+        <span class="badge" style="color:#10b981;border-color:#10b981">EM wave</span>
+      </div>
+      <div class="card">
+        <h3>NUCLEAR STABILITY</h3>
+        <p>Stability depends on <strong style="color:#fff">neutron-to-proton ratio</strong>.</p>
+        <p>• Too many neutrons → β⁻ decay</p>
+        <p>• Too few neutrons → β⁺ decay (positron emission)</p>
+        <p>• Very large nucleus → α decay</p>
+        <p>• Excess energy → γ emission</p>
+        <p style="margin-top:8px;">Stable isotopes have N/Z ratio near 1 for light elements, rising to ~1.5 for heavy elements.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="type-section" id="tab-halflife">
+    <div class="grid2">
+      <div class="card" style="grid-column:span 2;">
+        <h3>HALF-LIFE CALCULATOR</h3>
+        <p>Half-life (t½) = time for half the radioactive atoms to decay.</p>
+        <div style="display:flex;gap:20px;flex-wrap:wrap;margin:16px 0;align-items:flex-end;">
+          <div style="flex:1;min-width:120px;">
+            <label style="font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);display:block;margin-bottom:6px;">INITIAL AMOUNT (g)</label>
+            <input type="number" id="initAmount" value="100" min="1" oninput="calcHL()">
+          </div>
+          <div style="flex:1;min-width:120px;">
+            <label style="font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);display:block;margin-bottom:6px;">HALF-LIFE (years)</label>
+            <input type="number" id="halfLife" value="5" min="0.1" step="0.1" oninput="calcHL()">
+          </div>
+          <div style="flex:1;min-width:120px;">
+            <label style="font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);display:block;margin-bottom:6px;">NUMBER OF HALF-LIVES</label>
+            <input type="range" id="numHL" min="1" max="10" value="5" oninput="calcHL()">
+            <span id="hlVal" style="font-family:'Space Mono',monospace;font-size:13px;color:var(--accent);">5</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:20px;">
+          <div style="background:#070c18;border-radius:8px;padding:14px 20px;">
+            <div class="big-num" id="remaining">3.13</div>
+            <div class="label">g REMAINING</div>
+          </div>
+          <div style="background:#070c18;border-radius:8px;padding:14px 20px;">
+            <div class="big-num" id="totalTime">25</div>
+            <div class="label">YEARS ELAPSED</div>
+          </div>
+          <div style="background:#070c18;border-radius:8px;padding:14px 20px;">
+            <div class="big-num" id="pctLeft">3.1%</div>
+            <div class="label">% REMAINING</div>
+          </div>
+        </div>
+        <canvas id="hlCanvas" height="200"></canvas>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px;">
+      <h3>REAL ISOTOPE HALF-LIVES</h3>
+      <table>
+        <tr><th>Isotope</th><th>Half-life</th><th>Use</th></tr>
+        <tr><td>Carbon-14</td><td>5,730 years</td><td>Radiocarbon dating</td></tr>
+        <tr><td>Uranium-238</td><td>4.5 × 10⁹ years</td><td>Geological dating</td></tr>
+        <tr><td>Iodine-131</td><td>8 days</td><td>Thyroid treatment</td></tr>
+        <tr><td>Technetium-99m</td><td>6 hours</td><td>Medical imaging</td></tr>
+        <tr><td>Cobalt-60</td><td>5.27 years</td><td>Cancer therapy</td></tr>
+        <tr><td>Polonium-210</td><td>138 days</td><td>Alpha source</td></tr>
+      </table>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <h3>FORMULA</h3>
+      <div class="formula">N(t) = N₀ × (½)^(t/t½)</div>
+      <p>N(t) = remaining amount, N₀ = initial amount, t = time elapsed, t½ = half-life</p>
+      <div class="formula">Activity A = λN    where λ = ln2 / t½</div>
+    </div>
+  </div>
+
+  <div class="type-section" id="tab-penetration">
+    <div class="card">
+      <h3>PENETRATING POWER & IONISATION</h3>
+      <p style="margin-bottom:16px;">Different radiation types have very different abilities to penetrate matter and ionise atoms.</p>
+      <div style="margin:8px 0;">
+        <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:6px;">α ALPHA — Stopped by paper or 5 cm air</div>
+        <div class="penetration-bar" style="background:linear-gradient(90deg,#f59e0b,#78350f);width:25%;">α</div>
+      </div>
+      <div style="margin:16px 0;">
+        <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:6px;">β BETA — Stopped by 3 mm aluminium</div>
+        <div class="penetration-bar" style="background:linear-gradient(90deg,#00e5ff,#164e63);width:55%;">β</div>
+      </div>
+      <div style="margin:16px 0;">
+        <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:6px;">γ GAMMA — Reduced by cm of lead / m of concrete</div>
+        <div class="penetration-bar" style="background:linear-gradient(90deg,#10b981,#064e3b);width:90%;">γ</div>
+      </div>
+      <table style="margin-top:20px;">
+        <tr><th>Type</th><th>Penetration</th><th>Ionisation</th><th>Shielding</th></tr>
+        <tr><td style="color:#f59e0b">Alpha (α)</td><td>Low</td><td>High</td><td>Paper</td></tr>
+        <tr><td style="color:#00e5ff">Beta (β)</td><td>Medium</td><td>Medium</td><td>Aluminium (3 mm)</td></tr>
+        <tr><td style="color:#10b981">Gamma (γ)</td><td>High</td><td>Low</td><td>Lead / Concrete</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="type-section" id="tab-equations">
+    <div class="card">
+      <h3>NUCLEAR EQUATIONS</h3>
+      <p style="margin-bottom:12px;">In nuclear equations, mass numbers (top) and atomic numbers (bottom) must be <strong style="color:#fff">balanced on both sides</strong>.</p>
+      <div class="formula">Alpha: ᴬzX → ᴬ⁻⁴(z-2)Y + ⁴₂He</div>
+      <div class="formula">Beta⁻: ᴬzX → ᴬ(z+1)Y + ⁰₋₁e + v̄</div>
+      <div class="formula">Gamma: nucleus* → nucleus + γ</div>
+      <table style="margin-top:20px;">
+        <tr><th>Example</th><th>Equation</th></tr>
+        <tr><td>Uranium α decay</td><td style="font-family:'Space Mono',monospace;font-size:12px;">²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He</td></tr>
+        <tr><td>Carbon-14 β decay</td><td style="font-family:'Space Mono',monospace;font-size:12px;">¹⁴₆C → ¹⁴₇N + ⁰₋₁e</td></tr>
+        <tr><td>Iodine-131 β decay</td><td style="font-family:'Space Mono',monospace;font-size:12px;">¹³¹₅₃I → ¹³¹₅₄Xe + ⁰₋₁e</td></tr>
+        <tr><td>Radium α decay</td><td style="font-family:'Space Mono',monospace;font-size:12px;">²²⁶₈₈Ra → ²²²₈₆Rn + ⁴₂He</td></tr>
+      </table>
+      <p style="margin-top:14px;color:var(--muted);">Background radiation sources: cosmic rays, radon gas, rocks (granite), food, medical x-rays, nuclear industry.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.type-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function calcHL() {
+  const N0 = parseFloat(document.getElementById('initAmount').value) || 100;
+  const hl = parseFloat(document.getElementById('halfLife').value) || 5;
+  const n = parseInt(document.getElementById('numHL').value);
+  document.getElementById('hlVal').textContent = n;
+  const rem = N0 * Math.pow(0.5, n);
+  document.getElementById('remaining').textContent = rem.toFixed(2);
+  document.getElementById('totalTime').textContent = (hl * n).toFixed(1);
+  document.getElementById('pctLeft').textContent = (rem / N0 * 100).toFixed(1) + '%';
+  drawHLChart(N0, hl, n);
+}
+
+function drawHLChart(N0, hl, nMax) {
+  const canvas = document.getElementById('hlCanvas');
+  if (!canvas) return;
+  canvas.width = canvas.offsetWidth || 600;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = 200;
+  ctx.clearRect(0, 0, W, H);
+
+  const pts = nMax + 2;
+  const pad = {l:50, r:20, t:20, b:40};
+  const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+
+  // Axes
+  ctx.strokeStyle = '#1e2d40'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + ch); ctx.lineTo(pad.l + cw, pad.t + ch); ctx.stroke();
+
+  // Labels
+  ctx.fillStyle = '#64748b'; ctx.font = '10px Space Mono'; ctx.textAlign = 'center';
+  ctx.fillText('Time', pad.l + cw/2, H - 6);
+  ctx.save(); ctx.translate(12, pad.t + ch/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText('Amount', 0, 0); ctx.restore();
+
+  // Curve
+  ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.5;
+  ctx.shadowBlur = 6; ctx.shadowColor = '#ef4444';
+  ctx.beginPath();
+  for (let i = 0; i <= 100; i++) {
+    const t = (i / 100) * nMax;
+    const y = N0 * Math.pow(0.5, t);
+    const px = pad.l + (t / nMax) * cw;
+    const py = pad.t + ch - (y / N0) * ch;
+    i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+  }
+  ctx.stroke(); ctx.shadowBlur = 0;
+
+  // Half-life markers
+  for (let i = 1; i <= nMax; i++) {
+    const x = pad.l + (i / nMax) * cw;
+    const y = pad.t + ch - Math.pow(0.5, i) * ch;
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#64748b'; ctx.font = '9px Space Mono'; ctx.textAlign = 'center';
+    ctx.fillText('t' + i, x, pad.t + ch + 14);
+  }
+}
+
+calcHL();
+</script>
+</body>
+</html>

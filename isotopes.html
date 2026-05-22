@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isotopes — Science Exam</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap');
+  :root{--bg:#0a0e1a;--surface:#111827;--border:#1e2d40;--accent:#ec4899;--text:#e2e8f0;--muted:#64748b;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(236,72,153,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(236,72,153,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;}
+  .nav{padding:20px 40px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;}
+  .back{font-family:'Space Mono',monospace;font-size:12px;color:var(--accent);text-decoration:none;}
+  h1{font-size:clamp(24px,4vw,42px);font-weight:800;color:var(--accent);}
+  .container{max-width:1100px;margin:0 auto;padding:40px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px;}
+  @media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr;}}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:22px;}
+  .card h3{font-size:13px;color:var(--accent);margin-bottom:14px;font-family:'Space Mono',monospace;letter-spacing:1px;}
+  p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:8px;}
+  .formula{background:#070c18;border-radius:6px;padding:10px 14px;font-family:'Space Mono',monospace;font-size:13px;color:#fff;margin:6px 0;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  td,th{padding:10px 14px;border-bottom:1px solid var(--border);text-align:left;}
+  th{color:var(--accent);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;}
+  .isotope-card{background:#070c18;border:1px solid var(--border);border-radius:8px;padding:16px;text-align:center;}
+  .isotope-symbol{font-size:36px;font-weight:800;color:#fff;}
+  .isotope-mass{font-family:'Space Mono',monospace;font-size:22px;color:var(--accent);display:block;margin-bottom:4px;}
+  .isotope-name{font-size:12px;color:var(--muted);}
+  .stable{border-color:#10b981;} .unstable{border-color:#ef4444;}
+  .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-family:'Space Mono',monospace;border:1px solid;margin:3px;}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="back">← Back</a>
+  <span style="color:var(--border)">|</span>
+  <span style="font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);">ISOTOPES</span>
+</nav>
+<div class="container">
+  <h1>🔬 Isotopes</h1>
+  <p style="margin:12px 0 24px;max-width:600px;">Isotopes are atoms of the <strong style="color:#fff">same element</strong> with the <strong style="color:#fff">same number of protons</strong> but a <strong style="color:#fff">different number of neutrons</strong>. Same chemical properties, different mass.</p>
+
+  <div class="card">
+    <h3>DEFINITION</h3>
+    <div class="grid2">
+      <div>
+        <p>Since isotopes have the same number of protons (Z), they are the same element and have the same electron configuration → same <strong style="color:#fff">chemical behaviour</strong>.</p>
+        <p>But different neutron count → different <strong style="color:#fff">mass number (A)</strong> → different physical properties (density, boiling point).</p>
+        <div class="formula">A = Z + N</div>
+        <p>Mass number = protons + neutrons</p>
+        <div class="formula">Isotope notation: ᴬzX</div>
+      </div>
+      <div>
+        <svg viewBox="0 0 280 160" style="width:100%;background:#070c18;border-radius:8px;">
+          <!-- Carbon-12 -->
+          <circle cx="80" cy="80" r="30" fill="none" stroke="#ec4899" stroke-width="1.5"/>
+          <text x="80" y="75" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">6p</text>
+          <text x="80" y="90" fill="#94a3b8" font-size="12" text-anchor="middle" font-family="monospace">6n</text>
+          <text x="80" y="125" fill="#ec4899" font-size="11" text-anchor="middle" font-family="Space Mono">¹²₆C</text>
+          <text x="80" y="140" fill="#64748b" font-size="9" text-anchor="middle" font-family="Space Mono">Carbon-12</text>
+          <!-- Carbon-13 -->
+          <circle cx="180" cy="80" r="33" fill="none" stroke="#ec4899" stroke-width="1.5"/>
+          <text x="180" y="75" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">6p</text>
+          <text x="180" y="90" fill="#f59e0b" font-size="12" text-anchor="middle" font-family="monospace">7n</text>
+          <text x="180" y="128" fill="#ec4899" font-size="11" text-anchor="middle" font-family="Space Mono">¹³₆C</text>
+          <text x="180" y="143" fill="#64748b" font-size="9" text-anchor="middle" font-family="Space Mono">Carbon-13</text>
+          <text x="130" y="55" fill="#64748b" font-size="9" text-anchor="middle" font-family="Space Mono">Same Z, Different A</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="isotope-card stable">
+      <span class="isotope-mass">¹H</span>
+      <div class="isotope-symbol">H</div>
+      <div class="isotope-name">Protium</div>
+      <div style="margin-top:8px;font-family:'Space Mono',monospace;font-size:11px;color:#94a3b8;">1p  0n  1e</div>
+      <span class="badge" style="color:#10b981;border-color:#10b981;margin-top:6px;">Stable • 99.985%</span>
+    </div>
+    <div class="isotope-card stable">
+      <span class="isotope-mass">²H</span>
+      <div class="isotope-symbol">H</div>
+      <div class="isotope-name">Deuterium</div>
+      <div style="margin-top:8px;font-family:'Space Mono',monospace;font-size:11px;color:#94a3b8;">1p  1n  1e</div>
+      <span class="badge" style="color:#10b981;border-color:#10b981;margin-top:6px;">Stable • 0.015%</span>
+    </div>
+    <div class="isotope-card unstable">
+      <span class="isotope-mass">³H</span>
+      <div class="isotope-symbol">H</div>
+      <div class="isotope-name">Tritium</div>
+      <div style="margin-top:8px;font-family:'Space Mono',monospace;font-size:11px;color:#94a3b8;">1p  2n  1e</div>
+      <span class="badge" style="color:#ef4444;border-color:#ef4444;margin-top:6px;">Unstable β⁻ t½=12yr</span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h3>IMPORTANT ISOTOPES</h3>
+    <table>
+      <tr><th>Isotope</th><th>Z</th><th>N</th><th>A</th><th>Stable?</th><th>Uses</th></tr>
+      <tr><td>Carbon-12</td><td>6</td><td>6</td><td>12</td><td style="color:#10b981">✓ Stable</td><td>Standard atomic mass unit</td></tr>
+      <tr><td>Carbon-14</td><td>6</td><td>8</td><td>14</td><td style="color:#ef4444">✗ β⁻ decay</td><td>Radiocarbon dating</td></tr>
+      <tr><td>Uranium-235</td><td>92</td><td>143</td><td>235</td><td style="color:#ef4444">✗ α decay</td><td>Nuclear reactor fuel</td></tr>
+      <tr><td>Uranium-238</td><td>92</td><td>146</td><td>238</td><td style="color:#ef4444">✗ α decay</td><td>Most abundant uranium</td></tr>
+      <tr><td>Iodine-131</td><td>53</td><td>78</td><td>131</td><td style="color:#ef4444">✗ β⁻ decay</td><td>Thyroid cancer treatment</td></tr>
+      <tr><td>Chlorine-35</td><td>17</td><td>18</td><td>35</td><td style="color:#10b981">✓ Stable</td><td>75.77% natural abundance</td></tr>
+      <tr><td>Chlorine-37</td><td>17</td><td>20</td><td>37</td><td style="color:#10b981">✓ Stable</td><td>24.23% natural abundance</td></tr>
+    </table>
+  </div>
+
+  <div class="grid2" style="margin-top:20px;">
+    <div class="card">
+      <h3>RELATIVE ATOMIC MASS</h3>
+      <p>Most elements exist as a mixture of isotopes. The <strong style="color:#fff">relative atomic mass (Aᵣ)</strong> is a weighted average based on natural abundance.</p>
+      <div class="formula">Aᵣ = Σ (mass × abundance%)/100</div>
+      <p>Example — Chlorine:</p>
+      <div class="formula">Aᵣ = (35 × 75.77 + 37 × 24.23)/100 = 35.5</div>
+    </div>
+    <div class="card">
+      <h3>STABLE vs UNSTABLE</h3>
+      <p><span class="badge" style="color:#10b981;border-color:#10b981">Stable</span> — balanced neutron/proton ratio. Will not spontaneously decay.</p>
+      <p><span class="badge" style="color:#ef4444;border-color:#ef4444">Unstable</span> — too many or too few neutrons. Emits radiation to reach stability.</p>
+      <p style="margin-top:8px;">Light elements: stable at N/Z ≈ 1<br>Heavy elements: need more neutrons (N/Z up to ~1.5)</p>
+      <p>Above Z=83 (bismuth), all isotopes are unstable.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

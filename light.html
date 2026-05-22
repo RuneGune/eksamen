@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Light & EM Spectrum — Science Exam</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap');
+  :root{--bg:#0a0e1a;--surface:#111827;--border:#1e2d40;--accent:#f59e0b;--text:#e2e8f0;--muted:#64748b;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(245,158,11,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(245,158,11,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;}
+  .nav{padding:20px 40px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;}
+  .back{font-family:'Space Mono',monospace;font-size:12px;color:var(--accent);text-decoration:none;}
+  h1{font-size:clamp(24px,4vw,42px);font-weight:800;color:var(--accent);}
+  .container{max-width:1100px;margin:0 auto;padding:40px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;}
+  @media(max-width:700px){.grid2{grid-template-columns:1fr;}}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:22px;}
+  .card h3{font-size:13px;color:var(--accent);margin-bottom:14px;font-family:'Space Mono',monospace;letter-spacing:1px;}
+  p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:8px;}
+  .formula{background:#070c18;border-radius:6px;padding:10px 14px;font-family:'Space Mono',monospace;font-size:13px;color:#fff;margin:6px 0;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  td,th{padding:10px 14px;border-bottom:1px solid var(--border);text-align:left;}
+  th{color:var(--accent);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;}
+  .tabs{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap;}
+  .tab{padding:8px 18px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-family:'Syne',sans-serif;font-size:13px;transition:all 0.2s;}
+  .tab.active{background:var(--accent);color:#000;border-color:var(--accent);font-weight:700;}
+  .type-section{display:none;}
+  .type-section.active{display:block;}
+  .em-band{height:50px;display:flex;flex-direction:column;justify-content:center;padding:0 12px;cursor:pointer;transition:filter 0.2s;border-radius:4px;}
+  .em-band:hover{filter:brightness(1.3);}
+  .em-band .name{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;}
+  .em-band .info{font-size:10px;opacity:0.8;}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="back">← Back</a>
+  <span style="color:var(--border)">|</span>
+  <span style="font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);">LIGHT & EM SPECTRUM</span>
+</nav>
+<div class="container">
+  <h1>🌈 Light & the EM Spectrum</h1>
+  <p style="margin:12px 0 24px;max-width:600px;">Light is part of the electromagnetic spectrum — transverse waves that carry energy and travel at 3×10⁸ m/s in a vacuum.</p>
+
+  <div class="card" style="margin-bottom:20px;">
+    <h3>ELECTROMAGNETIC SPECTRUM</h3>
+    <p style="margin-bottom:14px;">Click each band to learn more. Frequency increases left to right; wavelength decreases.</p>
+    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;border-radius:8px;overflow:hidden;" id="emSpectrum">
+      <div class="em-band" style="background:#4b0082;" onclick="showEM('radio')">
+        <div class="name" style="color:#fff;">Radio</div><div class="info" style="color:#ddd;">λ &gt; 1mm</div>
+      </div>
+      <div class="em-band" style="background:#7c3aed;" onclick="showEM('micro')">
+        <div class="name" style="color:#fff;">Micro-wave</div><div class="info" style="color:#ddd;">1mm–1m</div>
+      </div>
+      <div class="em-band" style="background:#b91c1c;" onclick="showEM('ir')">
+        <div class="name" style="color:#fff;">Infrared</div><div class="info" style="color:#ddd;">700nm–1mm</div>
+      </div>
+      <div class="em-band" style="background:linear-gradient(90deg,#ef4444,#f97316,#eab308,#22c55e,#3b82f6,#4f46e5,#7c3aed);" onclick="showEM('visible')">
+        <div class="name" style="color:#fff;">Visible</div><div class="info" style="color:#fff;">400–700nm</div>
+      </div>
+      <div class="em-band" style="background:#4f46e5;" onclick="showEM('uv')">
+        <div class="name" style="color:#fff;">Ultra-violet</div><div class="info" style="color:#ddd;">10–400nm</div>
+      </div>
+      <div class="em-band" style="background:#1e40af;" onclick="showEM('xray')">
+        <div class="name" style="color:#fff;">X-rays</div><div class="info" style="color:#ddd;">0.01–10nm</div>
+      </div>
+      <div class="em-band" style="background:#134e4a;" onclick="showEM('gamma')">
+        <div class="name" style="color:#fff;">Gamma</div><div class="info" style="color:#ddd;">&lt;0.01nm</div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:8px;font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);">
+      <span>← Low frequency, Long wavelength, Low energy</span>
+      <span>High frequency, Short wavelength, High energy →</span>
+    </div>
+    <div id="emDetail" style="margin-top:16px;background:#070c18;border-radius:8px;padding:16px;display:none;">
+      <h4 id="emTitle" style="color:var(--accent);font-family:'Space Mono',monospace;font-size:13px;margin-bottom:8px;"></h4>
+      <p id="emText" style="font-size:13px;color:var(--muted);"></p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('refraction')">Refraction</button>
+    <button class="tab" onclick="showTab('reflection')">Reflection</button>
+    <button class="tab" onclick="showTab('colour')">Colour</button>
+    <button class="tab" onclick="showTab('formulas')">Formulas</button>
+  </div>
+
+  <div class="type-section active" id="tab-refraction">
+    <div class="grid2">
+      <div class="card">
+        <h3>REFRACTION</h3>
+        <p>Light bends when it crosses the boundary between media with different densities. Changes speed → changes direction (unless hitting at 90°).</p>
+        <p><strong style="color:#fff">Towards normal</strong> when going into denser medium (slows down).</p>
+        <p><strong style="color:#fff">Away from normal</strong> when going into less dense medium (speeds up).</p>
+        <div class="formula">n = c / v = sin(θᵢ) / sin(θᵣ)</div>
+        <p>n = refractive index, c = speed in vacuum, v = speed in medium</p>
+        <p><strong style="color:#fff">Total Internal Reflection</strong> occurs when light hits a boundary at an angle greater than the critical angle — used in optical fibres.</p>
+        <div class="formula">sin(θc) = 1/n</div>
+      </div>
+      <div class="card">
+        <h3>REFRACTION DIAGRAM</h3>
+        <canvas id="refCanvas" width="260" height="260" style="background:#070c18;border-radius:8px;width:100%;"></canvas>
+        <p style="margin-top:8px;">Light slows down and bends towards the normal when entering glass (n ≈ 1.5).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="type-section" id="tab-reflection">
+    <div class="card">
+      <h3>LAW OF REFLECTION</h3>
+      <div class="formula">angle of incidence = angle of reflection</div>
+      <p>Both angles measured from the <strong style="color:#fff">normal</strong> (perpendicular to the surface).</p>
+      <canvas id="reflCanvas" width="400" height="200" style="background:#070c18;border-radius:8px;width:100%;margin-top:12px;"></canvas>
+      <div class="grid2" style="margin-top:16px;">
+        <div>
+          <p><strong style="color:#fff">Specular reflection</strong> — smooth surface, parallel rays reflect in same direction (mirror).</p>
+        </div>
+        <div>
+          <p><strong style="color:#fff">Diffuse reflection</strong> — rough surface, rays scatter in many directions (paper, walls).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="type-section" id="tab-colour">
+    <div class="card">
+      <h3>COLOUR & DISPERSION</h3>
+      <p>White light is a mixture of all visible wavelengths. A prism <strong style="color:#fff">disperses</strong> it — different frequencies refract by different amounts.</p>
+      <svg viewBox="0 0 500 180" style="width:100%;background:#070c18;border-radius:8px;margin:12px 0;">
+        <!-- White light beam -->
+        <line x1="20" y1="90" x2="180" y2="90" stroke="white" stroke-width="8"/>
+        <!-- Prism -->
+        <polygon points="180,40 180,140 280,90" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+        <!-- Dispersed colours -->
+        <line x1="280" y1="90" x2="480" y2="40" stroke="#8b5cf6" stroke-width="2.5"/>
+        <line x1="280" y1="90" x2="480" y2="52" stroke="#3b82f6" stroke-width="2.5"/>
+        <line x1="280" y1="90" x2="480" y2="64" stroke="#22c55e" stroke-width="2.5"/>
+        <line x1="280" y1="90" x2="480" y2="76" stroke="#eab308" stroke-width="2.5"/>
+        <line x1="280" y1="90" x2="480" y2="88" stroke="#f97316" stroke-width="2.5"/>
+        <line x1="280" y1="90" x2="480" y2="100" stroke="#ef4444" stroke-width="2.5"/>
+        <text x="485" y="44" fill="#8b5cf6" font-size="10" font-family="monospace">Violet (400nm)</text>
+        <text x="485" y="56" fill="#3b82f6" font-size="10" font-family="monospace">Blue</text>
+        <text x="485" y="68" fill="#22c55e" font-size="10" font-family="monospace">Green</text>
+        <text x="485" y="80" fill="#eab308" font-size="10" font-family="monospace">Yellow</text>
+        <text x="485" y="92" fill="#f97316" font-size="10" font-family="monospace">Orange</text>
+        <text x="485" y="104" fill="#ef4444" font-size="10" font-family="monospace">Red (700nm)</text>
+        <text x="30" y="82" fill="white" font-size="11" font-family="monospace">White</text>
+        <text x="30" y="96" fill="white" font-size="11" font-family="monospace">light</text>
+      </svg>
+      <p>ROYGBIV: Red, Orange, Yellow, Green, Blue, Indigo, Violet — Red has longest λ, Violet has shortest λ.</p>
+    </div>
+  </div>
+
+  <div class="type-section" id="tab-formulas">
+    <div class="card">
+      <h3>LIGHT FORMULAS & CONSTANTS</h3>
+      <table>
+        <tr><th>Formula</th><th>Meaning</th></tr>
+        <tr><td style="font-family:'Space Mono',monospace">c = f × λ</td><td>Wave equation for EM waves</td></tr>
+        <tr><td style="font-family:'Space Mono',monospace">n = c/v</td><td>Refractive index</td></tr>
+        <tr><td style="font-family:'Space Mono',monospace">sin θᵢ / sin θᵣ = n</td><td>Snell's Law</td></tr>
+        <tr><td style="font-family:'Space Mono',monospace">sin θc = 1/n</td><td>Critical angle</td></tr>
+        <tr><td style="font-family:'Space Mono',monospace">c = 3 × 10⁸ m/s</td><td>Speed of light in vacuum</td></tr>
+      </table>
+      <table style="margin-top:16px;">
+        <tr><th>Medium</th><th>Refractive Index (n)</th><th>Speed of light</th></tr>
+        <tr><td>Vacuum</td><td>1.000</td><td>3.00 × 10⁸ m/s</td></tr>
+        <tr><td>Air</td><td>1.0003</td><td>≈ 3.00 × 10⁸ m/s</td></tr>
+        <tr><td>Water</td><td>1.33</td><td>2.26 × 10⁸ m/s</td></tr>
+        <tr><td>Glass</td><td>1.50</td><td>2.00 × 10⁸ m/s</td></tr>
+        <tr><td>Diamond</td><td>2.42</td><td>1.24 × 10⁸ m/s</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const emData = {
+  radio:{title:'Radio Waves',text:'Longest wavelength, lowest frequency. Used in: radio/TV broadcasting, MRI scanners. Completely safe — low energy. Produced by oscillating electrical circuits.'},
+  micro:{title:'Microwaves',text:'Used in: microwave ovens (water molecules absorb them and heat up), satellite communication, radar, mobile phones. Can be harmful in large doses.'},
+  ir:{title:'Infrared (IR)',text:'Felt as heat. Used in: TV remotes, thermal imaging cameras, optical fibres, toasters. All warm objects emit IR. Detected by thermal cameras.'},
+  visible:{title:'Visible Light',text:'The only part we can see (400–700 nm). Red has longest wavelength, violet shortest. Used in: lasers, photography, microscopy, optical fibres.'},
+  uv:{title:'Ultraviolet (UV)',text:'Higher energy than visible light. Causes sunburn and can cause skin cancer. Used in: sterilisation, fluorescent lamps, detecting forged banknotes. Blocked by sunscreen.'},
+  xray:{title:'X-rays',text:'Very high energy, penetrates soft tissue but absorbed by bone. Used in: medical imaging, security scanners, studying crystal structures. Can damage DNA.'},
+  gamma:{title:'Gamma Rays (γ)',text:'Highest frequency and energy. Emitted by radioactive nuclei. Used in: cancer treatment (radiotherapy), sterilising medical equipment, food irradiation. Very penetrating.'}
+};
+
+function showEM(type) {
+  const d = emData[type];
+  document.getElementById('emTitle').textContent = d.title;
+  document.getElementById('emText').textContent = d.text;
+  document.getElementById('emDetail').style.display = 'block';
+}
+
+function showTab(id) {
+  document.querySelectorAll('.type-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Draw refraction diagram
+(function() {
+  const c = document.getElementById('refCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  c.width = c.offsetWidth || 260; c.height = 260;
+  const W = c.width, H = 260, mx = W/2;
+
+  // Surface
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, H/2); ctx.lineTo(W, H/2); ctx.stroke();
+
+  // Normal
+  ctx.strokeStyle = '#1e2d40'; ctx.lineWidth = 1; ctx.setLineDash([5,5]);
+  ctx.beginPath(); ctx.moveTo(mx, 20); ctx.lineTo(mx, H-20); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Incident ray
+  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.5;
+  ctx.shadowBlur = 6; ctx.shadowColor = '#f59e0b';
+  ctx.beginPath(); ctx.moveTo(mx - 80, 30); ctx.lineTo(mx, H/2); ctx.stroke();
+
+  // Refracted ray (bends towards normal — steeper)
+  ctx.strokeStyle = '#00e5ff';
+  ctx.shadowColor = '#00e5ff';
+  ctx.beginPath(); ctx.moveTo(mx, H/2); ctx.lineTo(mx + 40, H - 30); ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  // Labels
+  ctx.fillStyle = '#64748b'; ctx.font = '10px Space Mono'; ctx.textAlign = 'left';
+  ctx.fillText('Air (n=1)', 10, H/2 - 8);
+  ctx.fillText('Glass (n=1.5)', 10, H/2 + 18);
+  ctx.fillStyle = '#f59e0b'; ctx.fillText('Incident ray', mx - 75, 25);
+  ctx.fillStyle = '#00e5ff'; ctx.fillText('Refracted ray', mx + 10, H - 25);
+  ctx.fillStyle = '#94a3b8'; ctx.fillText('Normal', mx + 5, 28);
+})();
+
+// Draw reflection diagram
+(function() {
+  const c = document.getElementById('reflCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  c.width = c.offsetWidth || 400; c.height = 200;
+  const W = c.width, H = 200, mx = W/2;
+
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, H * 0.7); ctx.lineTo(W, H * 0.7); ctx.stroke();
+
+  ctx.strokeStyle = '#1e2d40'; ctx.lineWidth = 1; ctx.setLineDash([5,5]);
+  ctx.beginPath(); ctx.moveTo(mx, 10); ctx.lineTo(mx, H * 0.7); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.5; ctx.shadowBlur = 6; ctx.shadowColor = '#f59e0b';
+  ctx.beginPath(); ctx.moveTo(mx - 100, 20); ctx.lineTo(mx, H * 0.7); ctx.stroke();
+
+  ctx.strokeStyle = '#10b981'; ctx.shadowColor = '#10b981';
+  ctx.beginPath(); ctx.moveTo(mx, H * 0.7); ctx.lineTo(mx + 100, 20); ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  ctx.fillStyle = '#64748b'; ctx.font = '11px Space Mono'; ctx.textAlign = 'center';
+  ctx.fillText('θᵢ = θᵣ', mx, H * 0.7 + 20);
+  ctx.fillStyle = '#f59e0b'; ctx.textAlign = 'right';
+  ctx.fillText('Incident', mx - 50, 40);
+  ctx.fillStyle = '#10b981'; ctx.textAlign = 'left';
+  ctx.fillText('Reflected', mx + 50, 40);
+  ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+  ctx.fillText('Mirror surface', mx, H * 0.7 + 35);
+})();
+</script>
+</body>
+</html>

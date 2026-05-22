@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Exam Companion</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --border: #1e2d40;
+    --accent1: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --accent6: #ec4899;
+    --text: #e2e8f0;
+    --muted: #64748b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .header {
+    position: relative;
+    z-index: 10;
+    padding: 40px 40px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent1);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    letter-spacing: 1px;
+  }
+
+  .hero {
+    position: relative;
+    z-index: 10;
+    padding: 50px 40px 30px;
+    max-width: 1100px;
+  }
+
+  .grid {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    padding: 0 40px 60px;
+    max-width: 1200px;
+  }
+
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--card-color, var(--accent1)), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 12px;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--card-color, var(--accent1));
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 20px -8px var(--card-color, var(--accent1));
+  }
+
+  .card:hover::before { opacity: 0.05; }
+
+  .card-icon {
+    font-size: 36px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .card-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--card-color, var(--accent1));
+    margin-bottom: 8px;
+  }
+
+  .card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .card-arrow {
+    position: absolute;
+    top: 28px;
+    right: 28px;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: all 0.3s ease;
+  }
+
+  .card:hover .card-arrow {
+    opacity: 1;
+    transform: translateX(0);
+    border-color: var(--card-color, var(--accent1));
+    color: var(--card-color, var(--accent1));
+  }
+
+  .section-label {
+    position: relative;
+    z-index: 10;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 40px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 300px;
+  }
+
+  .pulse {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--accent3);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  }
+
+  .quick-facts {
+    position: relative;
+    z-index: 10;
+    margin: 0 40px 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 28px;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .qf-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .qf-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent1);
+  }
+
+  .qf-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .divider {
+    width: 1px;
+    height: 40px;
+    background: var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div>
+    <div class="logo">⚗ Science Exam Companion</div>
+    <h1>PhysicsChem<br>Reference</h1>
+    <div class="subtitle">// Interactive study tool — Physics &amp; Chemistry</div>
+  </div>
+</header>
+
+<div class="hero">
+  <p style="font-size:15px;color:var(--muted);max-width:600px;line-height:1.8;">
+    Your complete interactive reference for waves, light, sound, atomic structure, radioactivity, chemical bonds, acids, bases and salts. Click any topic below to explore interactive diagrams and key formulas.
+  </p>
+</div>
+
+<div class="quick-facts">
+  <div class="qf-item"><div class="qf-val">9</div><div class="qf-label">Topics</div></div>
+  <div class="divider"></div>
+  <div class="qf-item"><div class="qf-val">∞</div><div class="qf-label">Interactive</div></div>
+  <div class="divider"></div>
+  <div class="qf-item"><div class="qf-val">⚡</div><div class="qf-label">Exam-Ready</div></div>
+  <div class="divider"></div>
+  <span class="pulse"></span>
+  <span style="font-size:12px;color:var(--muted);">All topics loaded offline</span>
+</div>
+
+<div class="section-label">Physics</div>
+<div class="grid">
+
+  <a href="waves.html" class="card" style="--card-color:#00e5ff">
+    <div class="card-arrow">→</div>
+    <span class="card-icon">〰️</span>
+    <div class="card-tag">Physics</div>
+    <h2>Waves</h2>
+    <p>Wavelength, frequency, amplitude, wave speed. Transverse vs longitudinal. Interactive wave simulator.</p>
+  </a>
+
+  <a href="sound.html" class="card" style="--card-color:#7c3aed">
+    <div class="card-arrow">→</div>
+    <span class="card-icon">🔊</span>
+    <div class="card-tag">Physics</div>
+    <h2>Sound</h2>
+    <p>Compression waves, decibels, speed of sound, resonance, Doppler effect. Visualize sound waves.</p>
+  </a>
+
+  <a href="light.html" class="card" style="--card-color:#f59e0b">
+    <div class="card-arrow">→</div>
+    <span class="card-icon">🌈</span>
+    <div class="card-tag">Physics</div>
+    <h2>Light & EM Spectrum</h2>
+    <p>Reflection, refraction, dispersion. The electromagnetic spectrum from radio to gamma rays.</p>
+  </a>
+
+</div>
+
+<div class="section-label">Atomic Physics</div>
+<div class="grid">
+
+  <a href="atoms.html" class="card" style="--card-color:#10b981">
+    <div class="card-arrow">→</div>
+    <span class="card-icon">⚛️</span>
+    <div class="card-tag">Atomic Physics</div>
+    <h2>Atomic Structure</h2>
+    <p>Protons, neutrons, electrons. Bohr model, electron shells, orbital diagrams. Interactive atom builder.</p>
+  </a>
+
+  <a href="isotopes.html" class="card" style="--card-color:#ec4899">
+    <div class="card-arrow">→</div>
+    <span class="card-icon">🔬</span>
+    <div class="card-tag">Atomic Physics</div>
+    <h2>Isotopes</h2>
+    <p>Same element, different neutrons. Stable vs unstable isotopes. Notation and examples.</p>
+  </a>
+
+  <a href="radioactivity.html" class="card" style="--card-color:#ef4444">
+    <div class="card-arrow">→</div>
+    <span class="card-icon">☢️</span>
+    <div class="card-tag">Atomic Physics</div>
+    <h2>Radioactivity</h2>
+    <p>Alpha, beta, gamma decay. Half-life calculator. Penetrating power and shielding. Background radiation.</p>
+  </a>
+
+</div>
+
+<div class="section-label">Chemistry</div>
+<div class="grid">
+
+  <a href="bonds.html" class="card" style="--card-color:#6366f1">
+    <div class="card-arrow">→</div>
+    <span class="card-icon">🔗</span>
+    <div class="card-tag">Chemistry</div>
+    <h2>Chemical Bonds</h2>
+    <p>Ionic, covalent, and metallic bonding. Electron sharing vs transfer. Bond diagrams and properties.</p>
+  </a>
+
+  <a href="acid-base.html" class="card" style="--card-color:#f97316">
+    <div class="card-arrow">→</div>
+    <span class="card-icon">🧪</span>
+    <div class="card-tag">Chemistry</div>
+    <h2>Acids & Bases</h2>
+    <p>pH scale, indicators, neutralisation. Strong vs weak. Arrhenius and Brønsted-Lowry definitions.</p>
+  </a>
+
+  <a href="salts.html" class="card" style="--card-color:#14b8a6">
+    <div class="card-arrow">→</div>
+    <span class="card-icon">🧂</span>
+    <div class="card-tag">Chemistry</div>
+    <h2>Salts</h2>
+    <p>Naming salts, formation reactions, solubility rules, crystallisation. Acid + base → salt + water.</p>
+  </a>
+
+</div>
+
+</body>
+</html>

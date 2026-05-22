@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atomic Structure — Science Exam</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap');
+  :root{--bg:#0a0e1a;--surface:#111827;--border:#1e2d40;--accent:#10b981;--text:#e2e8f0;--muted:#64748b;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(16,185,129,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(16,185,129,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;}
+  .nav{padding:20px 40px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;}
+  .back{font-family:'Space Mono',monospace;font-size:12px;color:var(--accent);text-decoration:none;letter-spacing:1px;}
+  h1{font-size:clamp(24px,4vw,42px);font-weight:800;color:var(--accent);}
+  .container{max-width:1100px;margin:0 auto;padding:40px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;}
+  @media(max-width:700px){.grid2{grid-template-columns:1fr;}}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:22px;}
+  .card h3{font-size:13px;color:var(--accent);margin-bottom:14px;font-family:'Space Mono',monospace;letter-spacing:1px;}
+  p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:8px;}
+  select,input{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:8px 12px;border-radius:6px;font-family:'Syne',sans-serif;font-size:13px;}
+  canvas{display:block;background:#070c18;border-radius:10px;}
+  .formula{background:#070c18;border-radius:6px;padding:10px 14px;font-family:'Space Mono',monospace;font-size:13px;color:#fff;margin:6px 0;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  td,th{padding:10px 14px;border-bottom:1px solid var(--border);text-align:left;}
+  th{color:var(--accent);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;}
+  .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-family:'Space Mono',monospace;letter-spacing:1px;border:1px solid;margin:3px;}
+  .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0;}
+  .info-box{background:#070c18;border-radius:8px;padding:14px;text-align:center;}
+  .info-num{font-family:'Space Mono',monospace;font-size:24px;font-weight:700;}
+  .info-lbl{font-size:11px;color:var(--muted);margin-top:4px;}
+  .tabs{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap;}
+  .tab{padding:8px 18px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-family:'Syne',sans-serif;font-size:13px;transition:all 0.2s;}
+  .tab.active{background:var(--accent);color:#000;border-color:var(--accent);font-weight:700;}
+  .type-section{display:none;}
+  .type-section.active{display:block;}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="back">← Back</a>
+  <span style="color:var(--border)">|</span>
+  <span style="font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);">ATOMIC STRUCTURE</span>
+</nav>
+<div class="container">
+  <h1>⚛️ Atomic Structure</h1>
+  <p style="margin:12px 0 0;max-width:600px;">Atoms are made of protons (+), neutrons (0), and electrons (−). The nucleus contains protons and neutrons. Electrons orbit in shells.</p>
+
+  <div style="margin:20px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+    <label style="font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);">SELECT ELEMENT:</label>
+    <select id="elemSelect" onchange="updateAtom()">
+      <option value="1,0,1">Hydrogen (H, Z=1)</option>
+      <option value="2,2,2">Helium (He, Z=2)</option>
+      <option value="3,4,3" selected>Lithium (Li, Z=3)</option>
+      <option value="4,5,4">Beryllium (Be, Z=4)</option>
+      <option value="5,6,5">Boron (B, Z=5)</option>
+      <option value="6,6,6">Carbon (C, Z=6)</option>
+      <option value="7,7,7">Nitrogen (N, Z=7)</option>
+      <option value="8,8,8">Oxygen (O, Z=8)</option>
+      <option value="9,10,9">Fluorine (F, Z=9)</option>
+      <option value="10,10,10">Neon (Ne, Z=10)</option>
+      <option value="11,12,11">Sodium (Na, Z=11)</option>
+      <option value="12,12,12">Magnesium (Mg, Z=12)</option>
+      <option value="13,14,13">Aluminium (Al, Z=13)</option>
+      <option value="14,14,14">Silicon (Si, Z=14)</option>
+      <option value="17,18,17">Chlorine (Cl, Z=17)</option>
+      <option value="18,22,18">Argon (Ar, Z=18)</option>
+      <option value="19,20,19">Potassium (K, Z=19)</option>
+      <option value="20,20,20">Calcium (Ca, Z=20)</option>
+      <option value="26,30,26">Iron (Fe, Z=26)</option>
+      <option value="29,34,29">Copper (Cu, Z=29)</option>
+    </select>
+  </div>
+
+  <div class="grid2">
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <canvas id="atomCanvas" width="320" height="320"></canvas>
+      <div class="info-grid" id="infoGrid">
+        <div class="info-box"><div class="info-num" style="color:#ef4444" id="protonCount">3</div><div class="info-lbl">Protons</div></div>
+        <div class="info-box"><div class="info-num" style="color:#94a3b8" id="neutronCount">4</div><div class="info-lbl">Neutrons</div></div>
+        <div class="info-box"><div class="info-num" style="color:#00e5ff" id="electronCount">3</div><div class="info-lbl">Electrons</div></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <h3>ATOM NOTATION</h3>
+        <div id="notation" style="font-family:'Space Mono',monospace;font-size:28px;color:#fff;text-align:center;padding:16px;background:#070c18;border-radius:8px;">
+          ⁷₃Li
+        </div>
+        <p style="margin-top:10px;">Top number = <strong style="color:#fff">mass number (A)</strong> = protons + neutrons<br>Bottom number = <strong style="color:#fff">atomic number (Z)</strong> = protons</p>
+      </div>
+      <div class="card">
+        <h3>ELECTRON SHELLS</h3>
+        <p>Electrons fill shells in order: Shell 1 → max 2, Shell 2 → max 8, Shell 3 → max 8 (or 18 for transition metals)</p>
+        <div id="shellConfig" style="font-family:'Space Mono',monospace;font-size:16px;color:var(--accent);margin-top:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('particles')">Particles</button>
+    <button class="tab" onclick="showTab('shells')">Shell Rules</button>
+    <button class="tab" onclick="showTab('models')">Atomic Models</button>
+  </div>
+
+  <div class="type-section active" id="tab-particles">
+    <div class="card">
+      <h3>SUBATOMIC PARTICLES</h3>
+      <table>
+        <tr><th>Particle</th><th>Charge</th><th>Mass (amu)</th><th>Location</th></tr>
+        <tr><td style="color:#ef4444">Proton</td><td>+1</td><td>1</td><td>Nucleus</td></tr>
+        <tr><td style="color:#94a3b8">Neutron</td><td>0</td><td>1</td><td>Nucleus</td></tr>
+        <tr><td style="color:#00e5ff">Electron</td><td>−1</td><td>≈ 0 (1/1836)</td><td>Shells / orbitals</td></tr>
+      </table>
+      <p style="margin-top:14px;">The nucleus is incredibly dense — it makes up >99.9% of the atom's mass but only ~10⁻¹⁴ m of its size.</p>
+    </div>
+  </div>
+
+  <div class="type-section" id="tab-shells">
+    <div class="card">
+      <h3>ELECTRON SHELL FILLING RULES</h3>
+      <table>
+        <tr><th>Shell</th><th>Max Electrons</th><th>Elements that fill it</th></tr>
+        <tr><td>Shell 1 (K)</td><td>2</td><td>H (1), He (2)</td></tr>
+        <tr><td>Shell 2 (L)</td><td>8</td><td>Li–Ne (3–10)</td></tr>
+        <tr><td>Shell 3 (M)</td><td>8 (simple) / 18</td><td>Na–Ar (11–18)</td></tr>
+        <tr><td>Shell 4 (N)</td><td>18</td><td>K–Kr (19–36)</td></tr>
+      </table>
+      <p style="margin-top:14px;">Valence electrons (outermost shell) determine <strong style="color:#fff">chemical reactivity</strong>. Elements with full outer shells (noble gases) are very unreactive.</p>
+      <div class="formula">Valence e⁻ = Group number (for main group elements)</div>
+    </div>
+  </div>
+
+  <div class="type-section" id="tab-models">
+    <div class="card">
+      <h3>HISTORY OF ATOMIC MODELS</h3>
+      <table>
+        <tr><th>Scientist</th><th>Year</th><th>Model</th></tr>
+        <tr><td>Dalton</td><td>1803</td><td>Solid indivisible sphere</td></tr>
+        <tr><td>Thomson</td><td>1904</td><td>Plum pudding (electrons in positive mass)</td></tr>
+        <tr><td>Rutherford</td><td>1911</td><td>Small positive nucleus, electrons orbit</td></tr>
+        <tr><td>Bohr</td><td>1913</td><td>Electrons in fixed circular shells</td></tr>
+        <tr><td>Modern</td><td>1920s+</td><td>Quantum mechanical — electron clouds/orbitals</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('atomCanvas');
+const ctx = canvas.getContext('2d');
+let angle = 0;
+
+const SHELL_CAPACITY = [2, 8, 8, 18, 18];
+
+function getShells(electrons) {
+  let shells = [], rem = electrons;
+  for (let cap of SHELL_CAPACITY) {
+    if (rem <= 0) break;
+    let n = Math.min(rem, cap);
+    shells.push(n);
+    rem -= n;
+  }
+  return shells;
+}
+
+function updateAtom() {
+  const val = document.getElementById('elemSelect').value.split(',').map(Number);
+  const [p, n, e] = val;
+  document.getElementById('protonCount').textContent = p;
+  document.getElementById('neutronCount').textContent = n;
+  document.getElementById('electronCount').textContent = e;
+  const mass = p + n;
+  const shells = getShells(e);
+  document.getElementById('shellConfig').textContent = shells.join(' — ') + ' electron configuration';
+  // Notation
+  const symbols = ['','H','He','Li','Be','B','C','N','O','F','Ne','Na','Mg','Al','Si','P','S','Cl','Ar','K','Ca','Sc','Ti','V','Cr','Mn','Fe','Co','Ni','Cu','Zn'];
+  const sym = symbols[p] || '?';
+  document.getElementById('notation').textContent = `${mass}${p}${sym}`;
+  document.getElementById('notation').innerHTML = `<sup>${mass}</sup><sub>${p}</sub>${sym}`;
+}
+
+function draw() {
+  angle += 0.012;
+  ctx.clearRect(0, 0, 320, 320);
+  const cx = 160, cy = 160;
+  const val = document.getElementById('elemSelect').value.split(',').map(Number);
+  const [p, n, e] = val;
+  const shells = getShells(e);
+
+  // Draw shells
+  const shellRadii = [0, 55, 90, 125, 155];
+  const shellColors = ['#00e5ff', '#7c3aed', '#10b981', '#f59e0b'];
+  shells.forEach((count, si) => {
+    const r = shellRadii[si + 1];
+    ctx.strokeStyle = shellColors[si];
+    ctx.globalAlpha = 0.2;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    // Electrons on shell
+    for (let i = 0; i < count; i++) {
+      const theta = (i / count) * Math.PI * 2 + angle * (si % 2 === 0 ? 1 : -1) * (si + 1) * 0.4;
+      const ex = cx + r * Math.cos(theta);
+      const ey = cy + r * Math.sin(theta);
+      ctx.beginPath();
+      ctx.arc(ex, ey, 4, 0, Math.PI * 2);
+      ctx.fillStyle = shellColors[si];
+      ctx.shadowBlur = 8;
+      ctx.shadowColor = shellColors[si];
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+  });
+
+  // Nucleus
+  const nucR = 22 + Math.min(p + n, 50) * 0.15;
+  const grad = ctx.createRadialGradient(cx - 4, cy - 4, 2, cx, cy, nucR);
+  grad.addColorStop(0, '#ffd700');
+  grad.addColorStop(0.6, '#ef4444');
+  grad.addColorStop(1, '#7f1d1d');
+  ctx.beginPath(); ctx.arc(cx, cy, nucR, 0, Math.PI * 2);
+  ctx.fillStyle = grad;
+  ctx.shadowBlur = 15; ctx.shadowColor = '#ef4444';
+  ctx.fill(); ctx.shadowBlur = 0;
+
+  // P and N labels in nucleus
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 10px Space Mono';
+  ctx.textAlign = 'center';
+  ctx.fillText(p + 'p', cx, cy - 3);
+  ctx.fillText(n + 'n', cx, cy + 9);
+  ctx.textAlign = 'left';
+
+  requestAnimationFrame(draw);
+}
+
+updateAtom();
+draw();
+
+function showTab(id) {
+  document.querySelectorAll('.type-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
